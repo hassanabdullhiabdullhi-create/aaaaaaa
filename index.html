@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ha" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTANASHINAL MEDIA - Duniya Daya, Zuciya Daya</title>
+  <meta name="description" content="INTANASHINAL MEDIA - Babbar manhajar sada zumunta ta duniya." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- HIDDEN FILE INPUTS -->
+<input type="file" id="profile-pic-input" accept="image/*" style="display:none" onchange="handleProfilePic(this)" />
+<input type="file" id="cover-pic-input" accept="image/*" style="display:none" onchange="handleCoverPic(this)" />
+<input type="file" id="post-media-input" accept="image/*,video/*" multiple style="display:none" onchange="handlePostMedia(this)" />
+<input type="file" id="chat-media-input" accept="image/*,video/*" style="display:none" onchange="handleChatMedia(this)" />
+<input type="file" id="story-media-input" accept="image/*,video/*" style="display:none" onchange="handleStoryMedia(this)" />
+<input type="file" id="market-img-input" accept="image/*" style="display:none" onchange="handleMarketImg(this)" />
+
+<!-- SPLASH SCREEN -->
+<div id="splash-screen" class="splash-screen">
+  <div class="splash-content">
+    <div class="splash-logo-ring">
+      <div class="splash-logo">
+        <span class="logo-i">i</span><span class="logo-m">M</span>
+      </div>
+      <div class="globe-ring"></div>
+    </div>
+    <h1 class="splash-title">INTANASHINAL<br/><span>MEDIA</span></h1>
+    <p class="splash-tagline">Duniya Daya, Zuciya Daya 💚</p>
+    <div class="splash-loader"><div class="loader-bar"></div></div>
+  </div>
+</div>
+
+<!-- AUTH PAGES -->
+<div id="auth-page" class="page hidden">
+  <!-- LOGIN -->
+  <div id="login-view" class="auth-view">
+    <div class="auth-top">
+      <div class="auth-logo"><span class="logo-i">i</span><span class="logo-m">M</span></div>
+      <h2>INTANASHINAL MEDIA</h2>
+      <p>Duniya Daya, Zuciya Daya 🌍</p>
+    </div>
+    <div class="auth-card">
+      <h3>Shiga (Login)</h3>
+      <div class="form-group">
+        <i class="fas fa-phone"></i>
+        <input type="text" id="login-phone" placeholder="Lambar Waya ko Gmail ko User ID" />
+      </div>
+      <div class="form-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="login-password" placeholder="Password" />
+        <i class="fas fa-eye toggle-pw" onclick="togglePW('login-password',this)"></i>
+      </div>
+      <p class="forgot-pw" onclick="showToast('Link an aika wa email ɗinka!')">Manta Password?</p>
+      <button class="btn-primary" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> SHIGA</button>
+      <div class="or-divider"><span>KO</span></div>
+      <button class="btn-social google" onclick="showToast('Google Login...')"><i class="fab fa-google"></i> Ci gaba da Google</button>
+      <button class="btn-social facebook" onclick="showToast('Facebook Login...')"><i class="fab fa-facebook"></i> Ci gaba da Facebook</button>
+      <p class="auth-switch">Babu asusu? <span onclick="showView('register-view')">RIJISTA</span></p>
+    </div>
+    <div class="auth-footer">
+      <span><i class="fas fa-shield-alt"></i> Secure</span>
+      <span><i class="fas fa-bolt"></i> Fast</span>
+      <span><i class="fas fa-globe"></i> Global</span>
+    </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="register-view" class="auth-view hidden">
+    <div class="auth-top">
+      <div class="auth-logo"><span class="logo-i">i</span><span class="logo-m">M</span></div>
+      <h2>Kirkiri Sabon Asusu</h2>
+    </div>
+    <div class="auth-card">
+      <h3>Rijista (Register)</h3>
+      <div class="form-group"><i class="fas fa-user"></i><input type="text" placeholder="Sunanka" /></div>
+      <div class="form-group"><i class="fas fa-user-friends"></i><input type="text" placeholder="Sunan Mahaifi" /></div>
+      <div class="form-group"><i class="fas fa-phone"></i><input type="tel" placeholder="Lambar Waya" /></div>
+      <div class="form-group"><i class="fas fa-envelope"></i><input type="email" placeholder="Gmail (zaɓi ne)" /></div>
+      <div class="form-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="reg-pw" placeholder="Password" />
+        <i class="fas fa-eye toggle-pw" onclick="togglePW('reg-pw',this)"></i>
+      </div>
+      <div class="verify-choice">
+        <p>Tabbatarwa ta:</p>
+        <label><input type="radio" name="verify" checked /> SMS</label>
+        <label><input type="radio" name="verify" /> Gmail</label>
+      </div>
+      <button class="btn-primary" onclick="showOTP()"><i class="fas fa-user-plus"></i> YI RIJISTA</button>
+      <p class="auth-switch">Kana da asusu? <span onclick="showView('login-view')">SHIGA</span></p>
+    </div>
+  </div>
+
+  <!-- OTP VIEW -->
+  <div id="otp-view" class="auth-view hidden">
+    <div class="auth-top">
+      <div class="auth-logo"><span class="logo-i">i</span><span class="logo-m">M</span></div>
+      <h2>Tabbatar da Lambar</h2>
+      <p>An aika code zuwa lambar waya ɗinka</p>
+    </div>
+    <div class="auth-card">
+      <h3>Shigar da OTP</h3>
+      <div class="otp-boxes">
+        <input type="text" maxlength="1" class="otp-box" oninput="otpNext(this)" />
+        <input type="text" maxlength="1" class="otp-box" oninput="otpNext(this)" />
+        <input type="text" maxlength="1" class="otp-box" oninput="otpNext(this)" />
+        <input type="text" maxlength="1" class="otp-box" oninput="otpNext(this)" />
+        <input type="text" maxlength="1" class="otp-box" oninput="otpNext(this)" />
+        <input type="text" maxlength="1" class="otp-box" oninput="otpNext(this)" />
+      </div>
+      <p class="otp-hint">Misali: 5 4 3 9 2 1</p>
+      <button class="btn-primary" onclick="doLogin()"><i class="fas fa-check-circle"></i> TABBATAR</button>
+      <p class="auth-switch">Sake aika? <span onclick="showToast('Code an sake aika!')">Aika OTP</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app" class="page hidden">
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="header-logo" onclick="showSection('home')">
+      <div class="auth-logo" style="width:34px;height:34px;font-size:0.85rem"><span class="logo-i">i</span><span class="logo-m">M</span></div>
+      <span class="header-title">INTANASHINAL MEDIA</span>
+    </div>
+    <div class="header-actions">
+      <button class="hbtn" onclick="toggleTheme()"><i class="fas fa-moon" id="theme-icon"></i></button>
+      <button class="hbtn" onclick="showSection('search')"><i class="fas fa-search"></i></button>
+      <button class="hbtn" onclick="showSection('notifications')">
+        <i class="fas fa-bell"></i><span class="badge">3</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- STORIES BAR -->
+  <div class="stories-bar" id="stories-bar">
+    <div class="story-item add-story" onclick="triggerStoryUpload()">
+      <div class="story-avatar add" id="my-story-avatar"><i class="fas fa-plus"></i></div>
+      <span>Naka</span>
+    </div>
+    <div class="story-item" id="story-aminu" onclick="openStory('Aminu','A','#00A651')">
+      <div class="story-avatar" style="background:linear-gradient(135deg,#00A651,#005c2e)">A</div>
+      <span>Aminu</span>
+    </div>
+    <div class="story-item" onclick="openStory('Fatima','F','#e91e8c')">
+      <div class="story-avatar" style="background:linear-gradient(135deg,#e91e8c,#9b1a6a)">F</div>
+      <span>Fatima</span>
+    </div>
+    <div class="story-item" onclick="openStory('Usman','U','#ff6b00')">
+      <div class="story-avatar" style="background:linear-gradient(135deg,#ff6b00,#cc5500)">U</div>
+      <span>Usman</span>
+    </div>
+    <div class="story-item" onclick="openStory('Maryam','M','#6c63ff')">
+      <div class="story-avatar" style="background:linear-gradient(135deg,#6c63ff,#4a43cc)">M</div>
+      <span>Maryam</span>
+    </div>
+    <div class="story-item" onclick="openStory('Khadija','K','#00bcd4')">
+      <div class="story-avatar" style="background:linear-gradient(135deg,#00bcd4,#007a8a)">K</div>
+      <span>Khadija</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="app-main">
+
+    <!-- HOME FEED -->
+    <section id="sec-home" class="sec active">
+      <div class="feed-tabs">
+        <button class="ftab active" onclick="setFeedTab(this,'for-you')">For You</button>
+        <button class="ftab" onclick="setFeedTab(this,'following')">Following</button>
+        <button class="ftab" onclick="setFeedTab(this,'videos')">🎥 Videos</button>
+        <button class="ftab" onclick="setFeedTab(this,'news')">📰 Labarai</button>
+        <button class="ftab" onclick="setFeedTab(this,'live')">🔴 Live</button>
+      </div>
+
+      <div id="feed-for-you">
+        <!-- Post 1 -->
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar" style="background:linear-gradient(135deg,#00A651,#005c2e)" id="post-avatar-main">H</div>
+            <div class="post-meta">
+              <span class="post-name">Hassan Ibrahim <i class="fas fa-check-circle verified"></i></span>
+              <span class="post-time">Awanni 2 da suka wuce · 🌐</span>
+            </div>
+            <button class="post-more" onclick="showPostMenu(this)"><i class="fas fa-ellipsis-h"></i></button>
+          </div>
+          <p class="post-text">Wannan shine kyakkyawan wuri na INTANASHINAL MEDIA 💚🌍 Duniya daya, zuciya daya!</p>
+          <div style="height:200px;border-radius:12px;background:linear-gradient(135deg,#00A651,#003d20);display:flex;align-items:center;justify-content:center;font-size:3rem;margin:0 12px">🌍</div>
+          <div class="post-stats"><span>❤️ 1.2K</span><span>💬 120</span><span>↗️ 85</span></div>
+          <div class="post-actions">
+            <button class="pact" onclick="likePost(this)"><i class="far fa-heart"></i> Like</button>
+            <button class="pact" onclick="showComments()"><i class="far fa-comment"></i> Comment</button>
+            <button class="pact" onclick="showToast('An share!')"><i class="fas fa-share"></i> Share</button>
+            <button class="pact" onclick="showToast('An save!')"><i class="far fa-bookmark"></i></button>
+          </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar" style="background:linear-gradient(135deg,#e91e8c,#9b1a6a)">M</div>
+            <div class="post-meta">
+              <span class="post-name">Maryam Lawal <i class="fas fa-check-circle verified"></i></span>
+              <span class="post-time">Awanni 3 da suka wuce · 🌐</span>
+            </div>
+            <button class="post-more" onclick="showPostMenu(this)"><i class="fas fa-ellipsis-h"></i></button>
+          </div>
+          <p class="post-text">Sabbin hotuna daga taron matasa 📸💚</p>
+          <div class="img-grid" style="margin:0 12px 8px;display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:12px;overflow:hidden">
+            <div style="height:110px;background:linear-gradient(135deg,#ff6b6b,#cc0000)"></div>
+            <div style="height:110px;background:linear-gradient(135deg,#6c63ff,#4a43cc)"></div>
+            <div style="height:110px;background:linear-gradient(135deg,#ff9800,#e65c00);position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;font-weight:700">+8</div>
+            <div style="height:110px;background:linear-gradient(135deg,#003d20,#00A651)"></div>
+          </div>
+          <div class="post-stats"><span>❤️ 895</span><span>💬 75</span><span>↗️ 40</span></div>
+          <div class="post-actions">
+            <button class="pact" onclick="likePost(this)"><i class="far fa-heart"></i> Like</button>
+            <button class="pact" onclick="showComments()"><i class="far fa-comment"></i> Comment</button>
+            <button class="pact" onclick="showToast('An share!')"><i class="fas fa-share"></i> Share</button>
+            <button class="pact" onclick="showToast('An save!')"><i class="far fa-bookmark"></i></button>
+          </div>
+        </div>
+
+        <!-- Video Post -->
+        <div class="post-card">
+          <div class="post-header" style="padding:12px 15px 8px">
+            <div class="post-avatar" style="background:linear-gradient(135deg,#6c63ff,#4a43cc)">U</div>
+            <div class="post-meta">
+              <span class="post-name">Usman Muhammad</span>
+              <span class="post-time">Awanni 5 · 🌐</span>
+            </div>
+            <button class="post-more" onclick="showPostMenu(this)"><i class="fas fa-ellipsis-h"></i></button>
+          </div>
+          <div style="height:220px;background:linear-gradient(135deg,#1a1a2e,#00A651);position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="togglePlay(this)">
+            <div style="width:56px;height:56px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;backdrop-filter:blur(8px)" id="video-play-icon-1"><i class="fas fa-play"></i></div>
+            <div style="position:absolute;bottom:10px;right:12px;color:#fff;font-size:0.8rem;background:rgba(0,0,0,0.5);padding:2px 8px;border-radius:10px">2:45</div>
+          </div>
+          <p class="post-text" style="padding:8px 15px">Labarai daga Najeriya 🇳🇬 - Yau an fara sabon shiri...</p>
+          <div class="post-actions">
+            <button class="pact" onclick="likePost(this)"><i class="far fa-heart"></i> 2.1K</button>
+            <button class="pact" onclick="showComments()"><i class="far fa-comment"></i> 340</button>
+            <button class="pact" onclick="showToast('An share!')"><i class="fas fa-share"></i> Share</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="feed-following" class="hidden">
+        <div class="empty-state">
+          <i class="fas fa-users"></i>
+          <p>Bi wasu mutane don ganin posts ɗinsu!</p>
+          <button class="btn-primary" onclick="showSection('friends')">Nemo Abokai</button>
+        </div>
+      </div>
+
+      <div id="feed-videos" class="hidden">
+        <div class="reels-grid">
+          <div class="reel-item" onclick="openReels()" style="background:linear-gradient(135deg,#1a1a2e,#00A651)">
+            <div class="reel-overlay"><i class="fas fa-play"></i><span>1:30</span></div>
+            <span class="reel-views">👁 12K</span>
+          </div>
+          <div class="reel-item" onclick="openReels()" style="background:linear-gradient(135deg,#2d1b69,#6c63ff)">
+            <div class="reel-overlay"><i class="fas fa-play"></i><span>0:45</span></div>
+            <span class="reel-views">👁 8.5K</span>
+          </div>
+          <div class="reel-item" onclick="openReels()" style="background:linear-gradient(135deg,#7b0000,#ff6b6b)">
+            <div class="reel-overlay"><i class="fas fa-play"></i><span>2:10</span></div>
+            <span class="reel-views">👁 25K</span>
+          </div>
+          <div class="reel-item" onclick="openReels()" style="background:linear-gradient(135deg,#003d20,#00A651)">
+            <div class="reel-overlay"><i class="fas fa-play"></i><span>3:00</span></div>
+            <span class="reel-views">👁 5.2K</span>
+          </div>
+          <div class="reel-item" onclick="openReels()" style="background:linear-gradient(135deg,#1a0a3d,#9b1a6a)">
+            <div class="reel-overlay"><i class="fas fa-play"></i><span>0:30</span></div>
+            <span class="reel-views">👁 30K</span>
+          </div>
+          <div class="reel-item" onclick="openReels()" style="background:linear-gradient(135deg,#1a1200,#ff9800)">
+            <div class="reel-overlay"><i class="fas fa-play"></i><span>1:15</span></div>
+            <span class="reel-views">👁 18K</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="feed-news" class="hidden">
+        <div class="news-section">
+          <h3 class="section-title">🌍 Labarai na Afirka da Duniya</h3>
+          <div class="news-card" onclick="showToast('Ana buɗe labari...')"><div class="news-flag">🇳🇬</div><div class="news-info"><span class="news-country">Nigeria</span><p class="news-title">Gwamnatin Najeriya ta sanar da sabon shiri na tattalin arziki...</p><span class="news-time">Awanni 1</span></div></div>
+          <div class="news-card" onclick="showToast('Ana buɗe labari...')"><div class="news-flag">🇳🇪</div><div class="news-info"><span class="news-country">Niger</span><p class="news-title">Zaman lafiya ya kara inganta a yankin Arewa...</p><span class="news-time">Awanni 3</span></div></div>
+          <div class="news-card" onclick="showToast('Ana buɗe labari...')"><div class="news-flag">🇬🇭</div><div class="news-info"><span class="news-country">Ghana</span><p class="news-title">Ghana ta sami nasara a gasar AFCON 2025...</p><span class="news-time">Awanni 5</span></div></div>
+          <div class="news-card" onclick="showToast('Ana buɗe labari...')"><div class="news-flag">🇹🇩</div><div class="news-info"><span class="news-country">Chad</span><p class="news-title">Shirye-shirye na zaman lafiya a yankin Lake Chad...</p><span class="news-time">Awanni 6</span></div></div>
+          <div class="news-card" onclick="showToast('Ana buɗe labari...')"><div class="news-flag">🇨🇲</div><div class="news-info"><span class="news-country">Cameroon</span><p class="news-title">Kamaru ta bude sabon tashar jirgin ruwa...</p><span class="news-time">Awanni 8</span></div></div>
+          <div class="news-card" onclick="showToast('Ana buɗe labari...')"><div class="news-flag">🇿🇦</div><div class="news-info"><span class="news-country">South Africa</span><p class="news-title">Afirka ta Kudu ta sanar da sabon kasafin kudi...</p><span class="news-time">Awanni 10</span></div></div>
+          <div class="news-card" onclick="showToast('Ana buɗe labari...')"><div class="news-flag">🇸🇳</div><div class="news-info"><span class="news-country">Senegal</span><p class="news-title">Senegal ta jagoranci sabon tsarin tattalin arzikin Yammacin Afirka...</p><span class="news-time">Awanni 12</span></div></div>
+          <div class="news-card" onclick="showToast('Ana buɗe labari...')"><div class="news-flag">🇪🇬</div><div class="news-info"><span class="news-country">Egypt</span><p class="news-title">Misra ta kammala manyan ayyukan more rayuwa...</p><span class="news-time">Awanni 14</span></div></div>
+        </div>
+      </div>
+
+      <div id="feed-live" class="hidden">
+        <h3 class="section-title">🔴 Live Yanzu</h3>
+        <div class="live-card" onclick="showToast('Ana shiga Live...')">
+          <div class="live-thumb" style="background:linear-gradient(135deg,#1a1a2e,#00A651)">
+            <span class="live-badge">🔴 LIVE</span><div class="live-user">INTANASHINAL TV</div>
+          </div>
+          <div class="live-info"><p>Labarai na Duniya - Breaking News 🌍</p><span>👁 5,420 masu kallo</span></div>
+        </div>
+        <div class="live-card" onclick="showToast('Ana shiga Live...')">
+          <div class="live-thumb" style="background:linear-gradient(135deg,#2d1b69,#e91e8c)">
+            <span class="live-badge">🔴 LIVE</span><div class="live-user">Aisha Music</div>
+          </div>
+          <div class="live-info"><p>Concert na Rayuwa 🎵</p><span>👁 2,100 masu kallo</span></div>
+        </div>
+        <div class="locked-live">
+          <i class="fas fa-lock"></i>
+          <p>Kana buƙatar <strong>1,200 Followers</strong> don fara Live!</p>
+          <div class="follow-progress"><div class="follow-bar" style="width:45%"></div></div>
+          <span>540 / 1,200 Followers</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRIENDS -->
+    <section id="sec-friends" class="sec">
+      <h3 class="section-title">Abokai da Mutane</h3>
+      <div class="search-bar-mini" style="margin:0 16px 8px">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Nemo aboki..." onkeyup="searchFriends(this.value)" />
+      </div>
+      <h4 class="sub-title">Mutanen Da Aka Shawarce</h4>
+      <div id="friends-list" style="padding:0 16px">
+        <div class="friend-card"><div class="post-avatar" style="background:linear-gradient(135deg,#00A651,#005c2e)">A</div><div class="friend-info"><span class="friend-name">Aminu Haruna</span><span class="friend-meta">1.2K Followers · Nigeria 🇳🇬</span></div><button class="btn-follow" onclick="followUser(this)">Bi</button></div>
+        <div class="friend-card"><div class="post-avatar" style="background:linear-gradient(135deg,#e91e8c,#9b1a6a)">F</div><div class="friend-info"><span class="friend-name">Fatima Abdullahi <i class="fas fa-check-circle verified"></i></span><span class="friend-meta">5.4K Followers · Niger 🇳🇪</span></div><button class="btn-follow" onclick="followUser(this)">Bi</button></div>
+        <div class="friend-card"><div class="post-avatar" style="background:linear-gradient(135deg,#ff9800,#e65c00)">U</div><div class="friend-info"><span class="friend-name">Usman Muhammad</span><span class="friend-meta">890 Followers · Ghana 🇬🇭</span></div><button class="btn-follow" onclick="followUser(this)">Bi</button></div>
+        <div class="friend-card"><div class="post-avatar" style="background:linear-gradient(135deg,#6c63ff,#4a43cc)">M</div><div class="friend-info"><span class="friend-name">Maryam Lawal <i class="fas fa-check-circle verified"></i></span><span class="friend-meta">12K Followers · Chad 🇹🇩</span></div><button class="btn-follow following" onclick="followUser(this)">Ana Bin</button></div>
+        <div class="friend-card"><div class="post-avatar" style="background:linear-gradient(135deg,#00bcd4,#007a8a)">K</div><div class="friend-info"><span class="friend-name">Khadija Sani</span><span class="friend-meta">3.1K Followers · Cameroon 🇨🇲</span></div><button class="btn-follow" onclick="followUser(this)">Bi</button></div>
+        <div class="friend-card"><div class="post-avatar" style="background:linear-gradient(135deg,#ff4444,#cc0000)">I</div><div class="friend-info"><span class="friend-name">Ibrahim Musa <i class="fas fa-check-circle verified"></i></span><span class="friend-meta">8.9K Followers · Senegal 🇸🇳</span></div><button class="btn-follow" onclick="followUser(this)">Bi</button></div>
+        <div class="friend-card"><div class="post-avatar" style="background:linear-gradient(135deg,#009688,#004d40)">Z</div><div class="friend-info"><span class="friend-name">Zahra Al-Hassan</span><span class="friend-meta">2.3K Followers · Egypt 🇪🇬</span></div><button class="btn-follow" onclick="followUser(this)">Bi</button></div>
+      </div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section id="sec-messages" class="sec">
+      <div class="msgs-header">
+        <h3>Saƙonni 💬</h3>
+        <button class="hbtn" onclick="showNewGroupModal()"><i class="fas fa-edit"></i></button>
+      </div>
+      <div class="search-bar-mini" style="margin:0 16px 8px">
+        <i class="fas fa-search"></i><input type="text" placeholder="Nemo saƙonni..." />
+      </div>
+      <div class="chat-list" style="padding:0 16px">
+        <div class="chat-item" onclick="openChat('Aminu Haruna','A','#00A651')">
+          <div class="post-avatar" style="background:linear-gradient(135deg,#00A651,#005c2e)">A</div>
+          <div class="chat-info"><div class="chat-top"><span class="chat-name">Aminu Haruna <i class="fas fa-check-circle verified" style="font-size:10px"></i></span><span class="chat-time">9:41 AM</span></div><div class="chat-bottom"><span class="chat-preview">Assalamu alaikum, yaushe?</span><span class="unread-badge">2</span></div></div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="chat-item" onclick="openChat('Fatima Abdullahi','F','#e91e8c')">
+          <div class="post-avatar" style="background:linear-gradient(135deg,#e91e8c,#9b1a6a)">F</div>
+          <div class="chat-info"><div class="chat-top"><span class="chat-name">Fatima Abdullahi</span><span class="chat-time">9:33 AM</span></div><div class="chat-bottom"><span class="chat-preview">Insha Allahu, komai lafiya</span><span class="unread-badge">1</span></div></div>
+        </div>
+        <div class="chat-item" onclick="openChat('Usman Muhammad','U','#ff9800')">
+          <div class="post-avatar" style="background:linear-gradient(135deg,#ff9800,#e65c00)">U</div>
+          <div class="chat-info"><div class="chat-top"><span class="chat-name">Usman Muhammad</span><span class="chat-time">9:20 AM</span></div><div class="chat-bottom"><span class="chat-preview">Na gode sosai 🙏</span></div></div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="chat-item" onclick="openChat('INTANASHINAL TV','T','#00A651')">
+          <div class="post-avatar" style="background:linear-gradient(135deg,#005c2e,#00A651);font-size:9px;text-align:center;line-height:1.2">IM<br/>TV</div>
+          <div class="chat-info"><div class="chat-top"><span class="chat-name">INTANASHINAL TV <i class="fas fa-check-circle verified" style="font-size:10px"></i></span><span class="chat-time">8:45 AM</span></div><div class="chat-bottom"><span class="chat-preview">Sabon video ya fita!</span><span class="unread-badge">3</span></div></div>
+        </div>
+        <div class="chat-item" onclick="openChat('Group: Matasa Team','G','#6c63ff')">
+          <div class="post-avatar" style="background:linear-gradient(135deg,#6c63ff,#4a43cc)">G</div>
+          <div class="chat-info"><div class="chat-top"><span class="chat-name">Group: Matasa Team</span><span class="chat-time">8:30 AM</span></div><div class="chat-bottom"><span class="chat-preview">Aminu: Na gama aikin 💪</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section id="sec-notifications" class="sec" style="padding:0 16px 20px">
+      <h3 class="section-title">🔔 Sanarwa</h3>
+      <div class="notif-tabs">
+        <button class="ntab active">Duka</button><button class="ntab">Likes</button><button class="ntab">Comments</button><button class="ntab">Follows</button>
+      </div>
+      <div class="notif-list">
+        <div class="notif-item new"><div class="post-avatar" style="background:linear-gradient(135deg,#00A651,#005c2e)">A</div><div class="notif-text"><strong>Aminu Haruna</strong> ya yi like wa post ɗinka ❤️<span class="notif-time">Dakika 5 da suka wuce</span></div></div>
+        <div class="notif-item new"><div class="post-avatar" style="background:linear-gradient(135deg,#e91e8c,#9b1a6a)">F</div><div class="notif-text"><strong>Fatima Abdullahi</strong> ta bi ka 👤<span class="notif-time">Awa 1 da suka wuce</span></div></div>
+        <div class="notif-item new"><div class="post-avatar" style="background:linear-gradient(135deg,#ff9800,#e65c00)">U</div><div class="notif-text"><strong>Usman Muhammad</strong> ya yi comment: "Masha Allah! 🌟"<span class="notif-time">Awanni 2 da suka wuce</span></div></div>
+        <div class="notif-item"><div class="post-avatar" style="background:linear-gradient(135deg,#6c63ff,#4a43cc)">🎁</div><div class="notif-text">Ka sami <strong>Level 3!</strong> 🏆 Kamfani ya ba ka 3,500 Coins 🪙<span class="notif-time">Awanni 5 da suka wuce</span></div></div>
+        <div class="notif-item"><div class="post-avatar live-notif">🔴</div><div class="notif-text"><strong>INTANASHINAL TV</strong> yana Live yanzu!<button class="btn-watch" onclick="showToast('Ana shiga Live...')">Kalla</button><span class="notif-time">Awanni 8 da suka wuce</span></div></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="sec-profile" class="sec">
+      <div class="profile-cover" id="profile-cover" style="background:linear-gradient(135deg,#005c2e,#00A651,#003d20)">
+        <div class="profile-cover-edit" onclick="document.getElementById('cover-pic-input').click()"><i class="fas fa-camera"></i></div>
+      </div>
+      <div class="profile-main">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profile-avatar-el">H</div>
+          <div class="online-dot profile-online"></div>
+          <button class="avatar-edit" onclick="document.getElementById('profile-pic-input').click()"><i class="fas fa-camera"></i></button>
+        </div>
+        <div class="profile-info">
+          <h2>Hassan Ibrahim <i class="fas fa-check-circle verified"></i></h2>
+          <p class="profile-uid">@IM123456789</p>
+          <p class="profile-bio" id="profile-bio-text">Matashi daga Najeriya 🇳🇬 | Creator | INTANASHINAL MEDIA 🌍💚</p>
+          <div class="profile-stats">
+            <div class="pstat"><span class="pstat-num" id="post-count">42</span><span class="pstat-label">Posts</span></div>
+            <div class="pstat"><span class="pstat-num">540</span><span class="pstat-label">Followers</span></div>
+            <div class="pstat"><span class="pstat-num">128</span><span class="pstat-label">Following</span></div>
+          </div>
+          <div class="profile-extras">
+            <span class="coin-badge">🪙 2,450 Coins</span>
+            <span class="level-badge">🏆 Level 3</span>
+          </div>
+        </div>
+        <div class="profile-btns">
+          <button class="btn-primary sm" onclick="showEditProfile()"><i class="fas fa-edit"></i> Gyara</button>
+          <button class="btn-outline sm" onclick="showSection('admin')"><i class="fas fa-cog"></i> Admin</button>
+        </div>
+        <div class="profile-tabs">
+          <button class="ptab active" onclick="setProfileTab(this,'posts')"><i class="fas fa-th"></i></button>
+          <button class="ptab" onclick="setProfileTab(this,'videos')"><i class="fas fa-film"></i></button>
+          <button class="ptab" onclick="setProfileTab(this,'saved')"><i class="fas fa-bookmark"></i></button>
+        </div>
+        <div id="profile-posts" class="profile-grid">
+          <div class="pgrid-item" style="background:linear-gradient(135deg,#003d20,#00A651)" onclick="showToast('Buɗe post...')"></div>
+          <div class="pgrid-item" style="background:linear-gradient(135deg,#2d1b69,#6c63ff)" onclick="showToast('Buɗe post...')"></div>
+          <div class="pgrid-item" style="background:linear-gradient(135deg,#7b0000,#ff6b6b)" onclick="showToast('Buɗe post...')"></div>
+          <div class="pgrid-item" style="background:linear-gradient(135deg,#1a0a3d,#9b1a6a)" onclick="showToast('Buɗe post...')"></div>
+          <div class="pgrid-item" style="background:linear-gradient(135deg,#1a1200,#ff9800)" onclick="showToast('Buɗe post...')"></div>
+          <div class="pgrid-item" style="background:linear-gradient(135deg,#003d20,#00bcd4)" onclick="showToast('Buɗe post...')"></div>
+        </div>
+      </div>
+      <div class="quick-features">
+        <h3>Ƙarin Fasaloli</h3>
+        <div class="qf-grid">
+          <div class="qf-item" onclick="showSection('tv')"><i class="fas fa-tv"></i><span>IM TV</span></div>
+          <div class="qf-item" onclick="showSection('market')"><i class="fas fa-store"></i><span>Market</span></div>
+          <div class="qf-item" onclick="showSection('jobs')"><i class="fas fa-briefcase"></i><span>Jobs</span></div>
+          <div class="qf-item" onclick="showSection('coins')"><i class="fas fa-coins"></i><span>Coins</span></div>
+          <div class="qf-item" onclick="showSection('music')"><i class="fas fa-music"></i><span>Music</span></div>
+          <div class="qf-item" onclick="showSection('admin')"><i class="fas fa-shield-alt"></i><span>Admin</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TV SECTION -->
+    <section id="sec-tv" class="sec">
+      <div class="back-header"><button onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h3>📺 INTANASHINAL TV</h3></div>
+      <div class="tv-categories">
+        <button class="tvcatbtn active">Duka</button><button class="tvcatbtn">📰 Labarai</button><button class="tvcatbtn">⚽ Wasanni</button><button class="tvcatbtn">🎓 Ilimi</button><button class="tvcatbtn">🎭 Nishadi</button>
+      </div>
+      <div class="tv-featured">
+        <div class="tv-main-thumb" style="background:linear-gradient(135deg,#003d20,#00A651)" onclick="showToast('Ana kallo Live...')">
+          <div class="tv-live-tag">🔴 LIVE</div>
+          <div class="tv-play"><i class="fas fa-play-circle"></i></div>
+          <div class="tv-title-overlay">INTANASHINAL NEWS - Breaking</div>
+        </div>
+      </div>
+      <h4 class="sub-title">Videos</h4>
+      <div class="tv-list">
+        <div class="tv-item" onclick="showToast('Ana kallo...')"><div class="tv-thumb" style="background:linear-gradient(135deg,#1a1a2e,#6c63ff)"><i class="fas fa-play"></i></div><div class="tv-info"><p>Labarai na Duniya - Episode 45</p><span>📰 12 min</span></div></div>
+        <div class="tv-item" onclick="showToast('Ana kallo...')"><div class="tv-thumb" style="background:linear-gradient(135deg,#7b0000,#ff6b6b)"><i class="fas fa-play"></i></div><div class="tv-info"><p>AFCON 2025 - Highlights</p><span>⚽ 8 min</span></div></div>
+        <div class="tv-item" onclick="showToast('Ana kallo...')"><div class="tv-thumb" style="background:linear-gradient(135deg,#1a0a3d,#9b1a6a)"><i class="fas fa-play"></i></div><div class="tv-info"><p>Ilimin Kimiyya - Darasi 10</p><span>🎓 20 min</span></div></div>
+      </div>
+    </section>
+
+    <!-- MARKET SECTION - Enhanced with countries -->
+    <section id="sec-market" class="sec">
+      <div class="back-header"><button onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h3>🛒 Kasuwa (Marketplace)</h3></div>
+      <div class="search-bar-mini" style="margin:8px 16px">
+        <i class="fas fa-search"></i><input type="text" placeholder="Nemo kayan..." />
+      </div>
+      <!-- Country Filter -->
+      <div class="market-countries">
+        <button class="mcbtn active" onclick="setMarketCountry(this,'Duka')">🌍 Duka</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'Nigeria')">🇳🇬 Nigeria</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'Niger')">🇳🇪 Niger</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'Ghana')">🇬🇭 Ghana</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'Chad')">🇹🇩 Chad</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'Cameroon')">🇨🇲 Cameroon</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'S.Africa')">🇿🇦 S.Africa</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'Senegal')">🇸🇳 Senegal</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'Libya')">🇱🇾 Libya</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'Sudan')">🇸🇩 Sudan</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'Mali')">🇲🇱 Mali</button>
+        <button class="mcbtn" onclick="setMarketCountry(this,'Ethiopia')">🇪🇹 Ethiopia</button>
+      </div>
+      <div class="market-tabs" style="margin:0 16px 8px">
+        <button class="mktab active">Duka</button><button class="mktab">Siyan</button><button class="mktab">Sayarwa</button><button class="mktab">Tallace</button>
+      </div>
+      <div class="market-grid" id="market-grid">
+        <div class="market-item" onclick="showToast('Buɗe kaya...')"><div class="market-img" style="background:linear-gradient(135deg,#003d20,#00A651);font-size:2rem;display:flex;align-items:center;justify-content:center">👕</div><div class="market-info"><p>Tufafi na Afirka</p><span class="market-country-tag">🇳🇬 Nigeria</span><span class="market-price">₦5,000</span></div></div>
+        <div class="market-item" onclick="showToast('Buɗe kaya...')"><div class="market-img" style="background:linear-gradient(135deg,#2d1b69,#6c63ff);font-size:2rem;display:flex;align-items:center;justify-content:center">📱</div><div class="market-info"><p>Wayar Hannu</p><span class="market-country-tag">🇬🇭 Ghana</span><span class="market-price">GH₵1,200</span></div></div>
+        <div class="market-item" onclick="showToast('Buɗe kaya...')"><div class="market-img" style="background:linear-gradient(135deg,#7b0000,#ff6b6b);font-size:2rem;display:flex;align-items:center;justify-content:center">🍎</div><div class="market-info"><p>Kayan Abinci</p><span class="market-country-tag">🇳🇪 Niger</span><span class="market-price">FCFA 2,500</span></div></div>
+        <div class="market-item" onclick="showToast('Buɗe kaya...')"><div class="market-img" style="background:linear-gradient(135deg,#1a1200,#ff9800);font-size:2rem;display:flex;align-items:center;justify-content:center">💍</div><div class="market-info"><p>Kayan Ado</p><span class="market-country-tag">🇿🇦 S.Africa</span><span class="market-price">R 850</span></div></div>
+        <div class="market-item" onclick="showToast('Buɗe kaya...')"><div class="market-img" style="background:linear-gradient(135deg,#003d20,#00bcd4);font-size:2rem;display:flex;align-items:center;justify-content:center">🏠</div><div class="market-info"><p>Gida</p><span class="market-country-tag">🇳🇬 Nigeria</span><span class="market-price">₦2.5M</span></div></div>
+        <div class="market-item" onclick="showToast('Buɗe kaya...')"><div class="market-img" style="background:linear-gradient(135deg,#4a0000,#cc0000);font-size:2rem;display:flex;align-items:center;justify-content:center">🚗</div><div class="market-info"><p>Mota</p><span class="market-country-tag">🇨🇲 Cameroon</span><span class="market-price">FCFA 4.2M</span></div></div>
+        <div class="market-item" onclick="showToast('Buɗe kaya...')"><div class="market-img" style="background:linear-gradient(135deg,#1a0a3d,#9b1a6a);font-size:2rem;display:flex;align-items:center;justify-content:center">💻</div><div class="market-info"><p>Kwamfuta</p><span class="market-country-tag">🇸🇳 Senegal</span><span class="market-price">FCFA 180K</span></div></div>
+        <div class="market-item" onclick="showToast('Buɗe kaya...')"><div class="market-img" style="background:linear-gradient(135deg,#003d20,#005c2e);font-size:2rem;display:flex;align-items:center;justify-content:center">🌾</div><div class="market-info"><p>Kayan Gona</p><span class="market-country-tag">🇲🇱 Mali</span><span class="market-price">FCFA 500</span></div></div>
+      </div>
+      <div style="padding:16px;display:flex;gap:10px">
+        <button class="btn-primary" style="flex:1" onclick="document.getElementById('market-img-input').click()"><i class="fas fa-plus"></i> Sayar da Kaya (da Hoto)</button>
+      </div>
+    </section>
+
+    <!-- JOBS SECTION -->
+    <section id="sec-jobs" class="sec">
+      <div class="back-header"><button onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h3>💼 Guraben Aiki</h3></div>
+      <div class="search-bar-mini" style="margin:8px 16px"><i class="fas fa-search"></i><input type="text" placeholder="Nemo aiki..." /></div>
+      <div class="jobs-list" style="padding:0 16px">
+        <div class="job-card"><div class="job-icon" style="background:linear-gradient(135deg,#00A651,#005c2e)"><i class="fas fa-laptop"></i></div><div class="job-info"><h4>Software Developer</h4><p>Lagos, Nigeria 🇳🇬</p><span class="job-salary">₦200,000/wata</span></div><button class="btn-apply" onclick="showToast('An aika buƙata! ✅')">Apply</button></div>
+        <div class="job-card"><div class="job-icon" style="background:linear-gradient(135deg,#6c63ff,#4a43cc)"><i class="fas fa-bullhorn"></i></div><div class="job-info"><h4>Content Creator</h4><p>Abuja, Nigeria 🇳🇬</p><span class="job-salary">₦150,000/wata</span></div><button class="btn-apply" onclick="showToast('An aika buƙata! ✅')">Apply</button></div>
+        <div class="job-card"><div class="job-icon" style="background:linear-gradient(135deg,#ff9800,#e65c00)"><i class="fas fa-chalkboard-teacher"></i></div><div class="job-info"><h4>Malami (Teacher)</h4><p>Kano, Nigeria 🇳🇬</p><span class="job-salary">₦80,000/wata</span></div><button class="btn-apply" onclick="showToast('An aika buƙata! ✅')">Apply</button></div>
+        <div class="job-card"><div class="job-icon" style="background:linear-gradient(135deg,#00bcd4,#007a8a)"><i class="fas fa-stethoscope"></i></div><div class="job-info"><h4>Likita (Doctor)</h4><p>Accra, Ghana 🇬🇭</p><span class="job-salary">GH₵8,000/wata</span></div><button class="btn-apply" onclick="showToast('An aika buƙata! ✅')">Apply</button></div>
+      </div>
+    </section>
+
+    <!-- COINS -->
+    <section id="sec-coins" class="sec" style="padding:0 16px 20px">
+      <div class="back-header" style="margin:0 -16px"><button onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h3>🪙 Coins da Kyaututtuka</h3></div>
+      <div class="coins-balance">
+        <div class="coins-card"><span class="coins-icon">🪙</span><span class="coins-amount">2,450</span><span class="coins-label">Coins ɗinka</span></div>
+        <div class="level-card">
+          <div class="level-circle">3</div><span style="color:#fff;font-size:0.8rem">Level 3</span>
+          <div class="level-progress"><div class="level-bar" style="width:60%"></div></div>
+          <span class="level-next">600/1000 XP → Level 4</span>
+        </div>
+      </div>
+      <div class="coins-btns">
+        <button class="btn-primary" style="flex:1" onclick="showToast('Ana buɗe siyan Coins...')">🛍️ Saya Coins</button>
+        <button class="btn-outline" style="flex:1" onclick="showToast('Ana canza Coins...')">💸 Cire Kuɗi</button>
+      </div>
+      <h4 class="sub-title">🎁 Kyaututtuka (Gifts)</h4>
+      <div class="gifts-grid">
+        <div class="gift-item" onclick="sendGift('Rose','50')"><span class="gift-emoji">🌹</span><span class="gift-name">Rose</span><span class="gift-price">50 🪙</span></div>
+        <div class="gift-item" onclick="sendGift('Heart','100')"><span class="gift-emoji">❤️</span><span class="gift-name">Heart</span><span class="gift-price">100 🪙</span></div>
+        <div class="gift-item" onclick="sendGift('Diamond','500')"><span class="gift-emoji">💎</span><span class="gift-name">Diamond</span><span class="gift-price">500 🪙</span></div>
+        <div class="gift-item" onclick="sendGift('Crown','1000')"><span class="gift-emoji">👑</span><span class="gift-name">Crown</span><span class="gift-price">1,000 🪙</span></div>
+        <div class="gift-item" onclick="sendGift('Lion','2000')"><span class="gift-emoji">🦁</span><span class="gift-name">Lion</span><span class="gift-price">2,000 🪙</span></div>
+        <div class="gift-item" onclick="sendGift('Castle','3000')"><span class="gift-emoji">🏰</span><span class="gift-name">Castle</span><span class="gift-price">3,000 🪙</span></div>
+        <div class="gift-item" onclick="sendGift('Rocket','5000')"><span class="gift-emoji">🚀</span><span class="gift-name">Rocket</span><span class="gift-price">5,000 🪙</span></div>
+        <div class="gift-item" onclick="sendGift('Dragon','10000')"><span class="gift-emoji">🐉</span><span class="gift-name">Dragon</span><span class="gift-price">10K 🪙</span></div>
+        <div class="gift-item" onclick="sendGift('Universe','50000')"><span class="gift-emoji">🌌</span><span class="gift-name">Universe</span><span class="gift-price">50K 🪙</span></div>
+      </div>
+      <h4 class="sub-title">🏆 Levels (1–24)</h4>
+      <div class="levels-grid">
+        <div class="level-badge-item active">1</div><div class="level-badge-item active">2</div><div class="level-badge-item active">3</div>
+        <div class="level-badge-item">4</div><div class="level-badge-item">5</div><div class="level-badge-item">6</div>
+        <div class="level-badge-item">7</div><div class="level-badge-item">8</div><div class="level-badge-item">9</div>
+        <div class="level-badge-item">10</div><div class="level-badge-item">11</div><div class="level-badge-item">12</div>
+        <div class="level-badge-item locked">13</div><div class="level-badge-item locked">14</div><div class="level-badge-item locked">15</div>
+        <div class="level-badge-item locked">16</div><div class="level-badge-item locked">17</div><div class="level-badge-item locked">18</div>
+        <div class="level-badge-item locked">19</div><div class="level-badge-item locked">20</div><div class="level-badge-item locked">21</div>
+        <div class="level-badge-item locked">22</div><div class="level-badge-item locked">23</div><div class="level-badge-item locked">24</div>
+      </div>
+    </section>
+
+    <!-- MUSIC SECTION -->
+    <section id="sec-music" class="sec" style="padding:0 16px 20px">
+      <div class="back-header" style="margin:0 -16px"><button onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h3>🎵 Music</h3></div>
+      <div class="music-countries">
+        <button class="mcbtn active" onclick="setMusicCountry(this,'Nigeria')">🇳🇬 Nigeria</button>
+        <button class="mcbtn" onclick="setMusicCountry(this,'Niger')">🇳🇪 Niger</button>
+        <button class="mcbtn" onclick="setMusicCountry(this,'Ghana')">🇬🇭 Ghana</button>
+        <button class="mcbtn" onclick="setMusicCountry(this,'S.Africa')">🇿🇦 S.Africa</button>
+        <button class="mcbtn" onclick="setMusicCountry(this,'Chad')">🇹🇩 Chad</button>
+        <button class="mcbtn" onclick="setMusicCountry(this,'Senegal')">🇸🇳 Senegal</button>
+        <button class="mcbtn" onclick="setMusicCountry(this,'Mali')">🇲🇱 Mali</button>
+        <button class="mcbtn" onclick="setMusicCountry(this,'Global')">🌍 Global</button>
+      </div>
+      <div class="music-player-card">
+        <div class="music-album-art" id="music-art">🎵</div>
+        <div class="music-details"><h4 id="music-title">Afrobeat Mix 2025</h4><p id="music-artist">Various Artists · Nigeria 🇳🇬</p></div>
+        <div class="music-progress">
+          <div class="mp-bar"><div class="mp-fill" id="music-fill" style="width:35%"></div></div>
+          <div class="mp-times"><span>1:24</span><span>4:02</span></div>
+        </div>
+        <div class="music-controls">
+          <button onclick="showToast('Baya...')"><i class="fas fa-backward"></i></button>
+          <button class="play-btn" id="play-btn" onclick="toggleMusic()"><i class="fas fa-play" id="play-icon"></i></button>
+          <button onclick="showToast('Gaba...')"><i class="fas fa-forward"></i></button>
+          <button onclick="showToast('Shuffle...')"><i class="fas fa-random"></i></button>
+        </div>
+      </div>
+      <h4 class="sub-title" id="music-country-title">🇳🇬 Waƙoƙin Nigeria</h4>
+      <div class="music-list" id="music-list">
+        <div class="music-item" onclick="playTrack(this,'Afrobeat Mix 2025','Various Artists · Nigeria 🇳🇬')"><div class="music-num">1</div><div class="music-thumb" style="background:linear-gradient(135deg,#003d20,#00A651)">🎵</div><div class="music-item-info"><span>Afrobeat Mix 2025</span><small>Burna Boy</small></div><span class="music-dur">4:02</span></div>
+        <div class="music-item" onclick="playTrack(this,'Love Nwantiti','CKay · Nigeria 🇳🇬')"><div class="music-num">2</div><div class="music-thumb" style="background:linear-gradient(135deg,#2d1b69,#6c63ff)">🎵</div><div class="music-item-info"><span>Love Nwantiti</span><small>CKay</small></div><span class="music-dur">3:45</span></div>
+        <div class="music-item" onclick="playTrack(this,'Essence','Wizkid · Nigeria 🇳🇬')"><div class="music-num">3</div><div class="music-thumb" style="background:linear-gradient(135deg,#7b0000,#ff6b6b)">🎵</div><div class="music-item-info"><span>Essence</span><small>Wizkid</small></div><span class="music-dur">5:10</span></div>
+        <div class="music-item" onclick="playTrack(this,'Calm Down','Rema · Nigeria 🇳🇬')"><div class="music-num">4</div><div class="music-thumb" style="background:linear-gradient(135deg,#1a1200,#ff9800)">🎵</div><div class="music-item-info"><span>Calm Down</span><small>Rema</small></div><span class="music-dur">4:30</span></div>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="sec-search" class="sec" style="padding:0 16px 20px">
+      <div class="back-header" style="margin:0 -16px"><button onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h3>🔍 Bincike</h3></div>
+      <div class="search-bar-mini big"><i class="fas fa-search"></i><input type="text" placeholder="Nemo mutane, posts, videos..." /></div>
+      <h4 class="sub-title">Trending 🔥</h4>
+      <div class="trending-list">
+        <div class="trend-item" onclick="showToast('Bincike: #AfricaRising')"><span class="trend-num">#1</span><div><span class="trend-tag">#AfricaRising 🌍</span><small>12.5K posts</small></div><i class="fas fa-fire" style="color:#ff6b00"></i></div>
+        <div class="trend-item" onclick="showToast('Bincike: #IntanashinalMedia')"><span class="trend-num">#2</span><div><span class="trend-tag">#IntanashinalMedia 💚</span><small>8.2K posts</small></div><i class="fas fa-fire" style="color:#ff6b00"></i></div>
+        <div class="trend-item" onclick="showToast('Bincike: #HausaMusic')"><span class="trend-num">#3</span><div><span class="trend-tag">#HausaMusic 🎵</span><small>5.4K posts</small></div></div>
+        <div class="trend-item" onclick="showToast('Bincike: #AFCON2025')"><span class="trend-num">#4</span><div><span class="trend-tag">#AFCON2025 ⚽</span><small>22K posts</small></div></div>
+        <div class="trend-item" onclick="showToast('Bincike: #NigeriaNews')"><span class="trend-num">#5</span><div><span class="trend-tag">#NigeriaNews 🇳🇬</span><small>3.1K posts</small></div></div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="sec-admin" class="sec" style="padding:0 16px 20px">
+      <div class="back-header" style="margin:0 -16px"><button onclick="goBack()"><i class="fas fa-arrow-left"></i></button><h3>👑 Admin Dashboard</h3></div>
+      <div class="admin-stats">
+        <div class="admin-stat-card"><i class="fas fa-users" style="color:#00A651"></i><span class="astat-num" id="stat-users">1,247</span><span class="astat-label">Masu Amfani</span></div>
+        <div class="admin-stat-card"><i class="fas fa-file-alt" style="color:#6c63ff"></i><span class="astat-num">3,420</span><span class="astat-label">Posts</span></div>
+        <div class="admin-stat-card"><i class="fas fa-film" style="color:#ff9800"></i><span class="astat-num">842</span><span class="astat-label">Videos</span></div>
+        <div class="admin-stat-card"><i class="fas fa-coins" style="color:#ffd700"></i><span class="astat-num">125K</span><span class="astat-label">Coins</span></div>
+        <div class="admin-stat-card"><i class="fas fa-flag" style="color:#ff4444"></i><span class="astat-num">12</span><span class="astat-label">Reports</span></div>
+        <div class="admin-stat-card"><i class="fas fa-broadcast-tower" style="color:#e91e8c"></i><span class="astat-num">3</span><span class="astat-label">Live</span></div>
+      </div>
+      <div class="admin-chart">
+        <h4>Masu Amfani Sababbi (Mako)</h4>
+        <div class="chart-bars">
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:60%"></div><span>Lit</span></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:80%"></div><span>Tal</span></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:45%"></div><span>Lar</span></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:90%"></div><span>Alh</span></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:70%"></div><span>Jum</span></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:55%"></div><span>Asa</span></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:100%"></div><span>Lad</span></div>
+        </div>
+      </div>
+      <div class="admin-actions-grid">
+        <button class="admin-action-btn" onclick="showToast('Posts...')"><i class="fas fa-file-alt"></i> Manage Posts</button>
+        <button class="admin-action-btn" onclick="showToast('Videos...')"><i class="fas fa-film"></i> Manage Videos</button>
+        <button class="admin-action-btn" onclick="showToast('Reports (12)...')"><i class="fas fa-flag"></i> Reports (12)</button>
+        <button class="admin-action-btn" onclick="showToast('Coins...')"><i class="fas fa-coins"></i> Coins & Gifts</button>
+        <button class="admin-action-btn" onclick="addNewUser()"><i class="fas fa-user-plus"></i> Ƙara User</button>
+        <button class="admin-action-btn danger-btn" onclick="showToast('Upload...')"><i class="fas fa-upload"></i> Upload Content</button>
+      </div>
+      <div class="ai-section">
+        <h4>🤖 AI Moderation</h4>
+        <div class="ai-cards">
+          <div class="ai-card"><i class="fas fa-robot" style="color:#00A651"></i><span>Image AI</span><span class="ai-status on">ON</span></div>
+          <div class="ai-card"><i class="fas fa-film" style="color:#6c63ff"></i><span>Video AI</span><span class="ai-status on">ON</span></div>
+          <div class="ai-card"><i class="fas fa-shield-alt" style="color:#ff9800"></i><span>Anti-Spam</span><span class="ai-status on">ON</span></div>
+          <div class="ai-card"><i class="fas fa-language" style="color:#00bcd4"></i><span>Translate</span><span class="ai-status on">ON</span></div>
+          <div class="ai-card"><i class="fas fa-user-secret" style="color:#ff4444"></i><span>Anti-Fake</span><span class="ai-status on">ON</span></div>
+          <div class="ai-card"><i class="fas fa-search" style="color:#ffd700"></i><span>Search AI</span><span class="ai-status on">ON</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="bnav active" id="bnav-home" onclick="showSection('home')"><i class="fas fa-home"></i><span>Home</span></button>
+    <button class="bnav" id="bnav-friends" onclick="showSection('friends')"><i class="fas fa-user-friends"></i><span>Abokai</span></button>
+    <button class="bnav create-btn" onclick="showCreatePost()"><div class="create-circle"><i class="fas fa-plus"></i></div></button>
+    <button class="bnav" id="bnav-messages" onclick="showSection('messages')"><i class="fas fa-comment-dots"></i><span>Saƙonni</span><span class="nav-badge">6</span></button>
+    <button class="bnav" id="bnav-profile" onclick="showSection('profile')"><i class="fas fa-user"></i><span>Profile</span></button>
+  </nav>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- CHAT MODAL -->
+<div id="chat-modal" class="modal hidden">
+  <div class="chat-screen">
+    <div class="chat-screen-header">
+      <button onclick="closeModal('chat-modal')"><i class="fas fa-arrow-left"></i></button>
+      <div class="chat-user-info">
+        <div class="chat-user-avatar" id="chat-avatar">A</div>
+        <div><span id="chat-username">Aminu</span><span class="online-text">Online ✓</span></div>
+      </div>
+      <div class="chat-header-actions">
+        <button onclick="showToast('Kira...')"><i class="fas fa-phone"></i></button>
+        <button onclick="showToast('Video Call...')"><i class="fas fa-video"></i></button>
+        <button onclick="showToast('Ƙarin zaɓuɓɓuka...')"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg received"><span>Assalamu alaikum! 👋</span><span class="msg-time">9:30 AM</span></div>
+      <div class="msg sent"><span>Wa alaikum salam! Lafiya lau 😊</span><span class="msg-time">9:31 AM ✓✓</span></div>
+      <div class="msg received"><span>Yaushe za ka zo? Muna jira ka 🙏</span><span class="msg-time">9:41 AM</span></div>
+    </div>
+    <div class="chat-input-bar">
+      <button class="chat-attach" onclick="document.getElementById('chat-media-input').click()" title="Tura hoto/video"><i class="fas fa-image"></i></button>
+      <button class="chat-attach" onclick="showToast('Tura muryar sauti...')" title="Voice Note"><i class="fas fa-microphone"></i></button>
+      <input type="text" id="chat-input" placeholder="Rubuta saƙo..." />
+      <button class="chat-emoji" onclick="showEmojiPicker()"><i class="fas fa-smile"></i></button>
+      <button class="chat-send" onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE POST MODAL -->
+<div id="create-modal" class="modal hidden">
+  <div class="create-screen">
+    <div class="create-header">
+      <button onclick="closeModal('create-modal')"><i class="fas fa-times"></i></button>
+      <h3>Sabon Post</h3>
+      <button class="btn-post-submit" onclick="submitPost()">Saka</button>
+    </div>
+    <div class="create-body">
+      <div class="create-user-row">
+        <div class="post-avatar" id="create-avatar" style="background:linear-gradient(135deg,#00A651,#005c2e)">H</div>
+        <div>
+          <span style="font-weight:600;font-size:0.9rem">Hassan Ibrahim</span>
+          <select class="privacy-select">
+            <option>🌐 Duka</option>
+            <option>👥 Abokai</option>
+            <option>🔒 Ni kaɗai</option>
+          </select>
+        </div>
+      </div>
+      <textarea id="post-text-input" placeholder="Me kake tunani? Raba da duniya... 🌍"></textarea>
+      <div id="post-media-preview" class="post-media-preview"></div>
+    </div>
+    <div class="create-tools">
+      <button onclick="document.getElementById('post-media-input').click()"><i class="fas fa-image" style="color:#00A651"></i> Hoto</button>
+      <button onclick="document.getElementById('post-media-input').click()"><i class="fas fa-video" style="color:#6c63ff"></i> Bidiyo</button>
+      <button onclick="showToast('Live...')"><i class="fas fa-broadcast-tower" style="color:#ff4444"></i> Live</button>
+      <button onclick="showToast('Wuri...')"><i class="fas fa-map-marker-alt" style="color:#ff9800"></i> Wuri</button>
+      <button onclick="showToast('Tagging...')"><i class="fas fa-user-tag" style="color:#00bcd4"></i> Tag</button>
+    </div>
+  </div>
+</div>
+
+<!-- STORY MODAL -->
+<div id="story-modal" class="modal hidden" style="align-items:stretch">
+  <div class="story-screen">
+    <div class="story-bar"><div class="story-progress"><div class="story-prog-fill"></div></div></div>
+    <button class="story-close" onclick="closeModal('story-modal')"><i class="fas fa-times"></i></button>
+    <button class="story-delete" onclick="deleteStory()" title="Share/More"><i class="fas fa-share-alt"></i></button>
+    <div class="story-content" id="story-content">
+      <div class="story-bg" id="story-bg" style="background:linear-gradient(135deg,#003d20,#00A651)">
+        <p class="story-text" id="story-text-content">Wannan shine kyakkyawan rana! Alhamdulillah 🙏</p>
+      </div>
+    </div>
+    <div class="story-user-bar">
+      <div class="post-avatar" id="story-avatar-display" style="background:linear-gradient(135deg,#00A651,#005c2e)">A</div>
+      <span id="story-username">Aminu</span>
+      <span class="story-time">Awanni 2 da suka wuce</span>
+      <button class="story-reply-btn" onclick="showToast('Tura amsa...')"><i class="fas fa-reply"></i> Amsawa</button>
+    </div>
+  </div>
+</div>
+
+<!-- COMMENTS MODAL -->
+<div id="comments-modal" class="modal hidden">
+  <div class="comments-screen">
+    <div class="comments-header">
+      <h3>💬 Sharhi</h3>
+      <button onclick="closeModal('comments-modal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="comments-list" id="comments-list">
+      <div class="comment-item">
+        <div class="post-avatar sm" style="background:linear-gradient(135deg,#00A651,#005c2e)">A</div>
+        <div class="comment-body"><span class="comment-name">Aminu Haruna</span><p>Masha Allah! Kyakkyawa sosai 🌟</p><div class="comment-actions"><span class="comment-time">Dakika 5</span><button onclick="showToast('Liked!')">❤️</button><button onclick="showToast('Replying...')">Amsawa</button></div></div>
+      </div>
+      <div class="comment-item">
+        <div class="post-avatar sm" style="background:linear-gradient(135deg,#e91e8c,#9b1a6a)">F</div>
+        <div class="comment-body"><span class="comment-name">Fatima Abdullahi</span><p>Allahu ya kara mana alheri! 🙏💚</p><div class="comment-actions"><span class="comment-time">Awa 1</span><button onclick="showToast('Liked!')">❤️</button><button onclick="showToast('Replying...')">Amsawa</button></div></div>
+      </div>
+    </div>
+    <div class="comment-input-bar">
+      <div class="post-avatar sm" id="comment-avatar" style="background:linear-gradient(135deg,#00A651,#005c2e)">H</div>
+      <input type="text" id="comment-input" placeholder="Rubuta sharhi..." />
+      <button onclick="addComment()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div id="edit-profile-modal" class="modal hidden">
+  <div class="create-screen">
+    <div class="create-header">
+      <button onclick="closeModal('edit-profile-modal')"><i class="fas fa-times"></i></button>
+      <h3>Gyara Profile</h3>
+      <button class="btn-post-submit" onclick="saveProfile()">Ajiye</button>
+    </div>
+    <div class="create-body" style="padding:20px">
+      <div style="text-align:center;margin-bottom:20px">
+        <div id="edit-avatar-preview" style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#005c2e,#00A651);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;margin:0 auto 10px;cursor:pointer;border:4px solid var(--green)" onclick="document.getElementById('profile-pic-input').click()">H</div>
+        <button class="btn-outline sm" onclick="document.getElementById('profile-pic-input').click()"><i class="fas fa-camera"></i> Canza Hoto</button>
+      </div>
+      <div class="form-group"><i class="fas fa-user"></i><input type="text" id="edit-name" placeholder="Sunanka" value="Hassan Ibrahim" /></div>
+      <div class="form-group"><i class="fas fa-at"></i><input type="text" id="edit-username" placeholder="@Username" value="IM123456789" /></div>
+      <div class="form-group" style="align-items:flex-start;padding-top:12px"><i class="fas fa-info-circle" style="margin-top:2px"></i><textarea id="edit-bio" style="flex:1;background:none;border:none;outline:none;color:var(--text);font-family:'Poppins',sans-serif;font-size:0.9rem;resize:none;min-height:60px" placeholder="Bio...">Matashi daga Najeriya 🇳🇬 | Creator | INTANASHINAL MEDIA 🌍💚</textarea></div>
+      <div class="form-group"><i class="fas fa-phone"></i><input type="tel" placeholder="Lambar Waya" value="+234 800 0000 000" /></div>
+      <div class="form-group"><i class="fas fa-envelope"></i><input type="email" placeholder="Gmail" value="hassan@gmail.com" /></div>
+      <div class="form-group"><i class="fas fa-globe"></i><input type="text" placeholder="Website" /></div>
+    </div>
+  </div>
+</div>
+
+<!-- POST MENU BOTTOM SHEET -->
+<div id="post-menu" class="modal hidden">
+  <div style="background:var(--bg2);border-radius:20px 20px 0 0;padding:20px;width:100%;animation:slideUp 0.3s ease">
+    <div style="width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px"></div>
+    <div class="post-menu-item" onclick="showToast('An share post!');closeModal('post-menu')"><i class="fas fa-share"></i> Share Post</div>
+    <div class="post-menu-item" onclick="showToast('An save post!');closeModal('post-menu')"><i class="fas fa-bookmark"></i> Save Post</div>
+    <div class="post-menu-item" onclick="showToast('An report post!');closeModal('post-menu')"><i class="fas fa-flag"></i> Report</div>
+    <div class="post-menu-item" onclick="copyLink();closeModal('post-menu')"><i class="fas fa-link"></i> Copy Link</div>
+    <div class="post-menu-item danger" onclick="showToast('An soke...!');closeModal('post-menu')"><i class="fas fa-trash"></i> Soke Post</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- GIFT ANIMATION -->
+<div id="gift-anim" class="gift-animation hidden">
+  <div class="gift-emoji-anim" id="gift-emoji"></div>
+  <p id="gift-msg"></p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
